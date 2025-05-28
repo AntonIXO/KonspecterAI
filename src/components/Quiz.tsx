@@ -63,7 +63,7 @@ export function Quiz({ open, setOpen, initialQuiz, standalone = false }: QuizPro
       const textToQuiz = getPageRange(currentPage - 10, currentPage);
       handleGenerateQuiz(textToQuiz);
     }
-  }, [open, initialQuiz, questions.length, loading]);
+  }, [open, initialQuiz, questions.length, loading, currentPage, getPageRange]);
 
   // Remove the cleanup effect that was clearing questions
   React.useEffect(() => {

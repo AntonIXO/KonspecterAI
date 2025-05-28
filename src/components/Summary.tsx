@@ -21,7 +21,7 @@ interface SummaryProps {
 export function Summary({ open, setOpen, handleSave, selectedText }: SummaryProps) {
     const { getPageRange } = useText();
     const { currentBookId } = useFile();
-    const { messages, input, handleInputChange, handleSubmit, isLoading, append, setMessages, stop } = useChat({
+    const { messages, input, handleInputChange, handleSubmit, isLoading, append, stop } = useChat({
         api: '/api/summarize',
         id: 'summary-chat',
         body: {
@@ -63,7 +63,7 @@ export function Summary({ open, setOpen, handleSave, selectedText }: SummaryProp
     const handleClose = useCallback(() => {
         stop(); // Cancel any ongoing requests
         setOpen(false); // Close the drawer
-    }, [stop, setMessages, setOpen]);
+    }, [stop, setOpen]);
 
     const getAllAnswers = () => {
         return messages

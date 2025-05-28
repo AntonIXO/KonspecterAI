@@ -124,7 +124,7 @@ export const ReaderSidebar = React.memo(function ReaderSidebar({
     };
 
     fetchNumPages();
-  }, [currentBookId]);
+  }, [currentBookId, supabase]);
 
   // Add effect to close sections when sidebar collapses
   useEffect(() => {
@@ -345,7 +345,7 @@ export const ReaderSidebar = React.memo(function ReaderSidebar({
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, []); // Empty dependency array to set up once
+  }, [chatOpen, quizOpen]);
 
   // Memoize the menu buttons
   const menuButtons = useMemo(() => ({
@@ -409,7 +409,7 @@ export const ReaderSidebar = React.memo(function ReaderSidebar({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-  ), [compressionMode, setCompressionMode, isSummarizerEnabled])
+  ), [compressionMode, setCompressionMode, isSummarizerEnabled, language])
 
   // Add translation menu component
   const translationMenu = useMemo(() => (
@@ -457,7 +457,7 @@ export const ReaderSidebar = React.memo(function ReaderSidebar({
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
-  ), [language]);
+  ), [language, compressionMode, setLanguage]);
 
   const [isGenerating, setIsGenerating] = useState(false);
 

@@ -166,7 +166,7 @@ export default function PDFReader() {
     setIsPending(true);
     const nextPage = calculatePageJump(currentPage, 'next', numPages, compressionMode);
     setCurrentPage(nextPage);
-  }, [currentPage, numPages, compressionMode, calculatePageJump]);
+  }, [currentPage, numPages, compressionMode, calculatePageJump, setCurrentPage]);
 
   const goToPrevPage = useCallback(() => {
     setCompressedContent('');
@@ -174,7 +174,7 @@ export default function PDFReader() {
     setIsPending(true);
     const prevPage = calculatePageJump(currentPage, 'prev', numPages, compressionMode);
     setCurrentPage(prevPage);
-  }, [currentPage, numPages, compressionMode, calculatePageJump]);
+  }, [currentPage, numPages, compressionMode, calculatePageJump, setCurrentPage]);
 
   // Update page input validation
   const validateAndSetPage = useCallback((newPage: number) => {
@@ -198,7 +198,7 @@ export default function PDFReader() {
       setCurrentPage(newPage);
       setInputValue(String(newPage));
     }
-  }, [currentPage, numPages, compressionMode]);
+  }, [currentPage, numPages, compressionMode, setCurrentPage]);
 
   // Keyboard navigation and zoom
   useEffect(() => {
@@ -235,7 +235,7 @@ export default function PDFReader() {
         setCurrentPage(page);
       }
     }
-  }, []);
+  }, [setCurrentPage]);
 
   // Add useEffect to handle window width
   useEffect(() => {
@@ -471,7 +471,7 @@ export default function PDFReader() {
         abortController.abort();
       }
     };
-  }, [compressionDeps, language]);
+  }, [compressionDeps, language, abortController, compressionMode, currentPage, getPageRange]);
 
   // Add cleanup on unmount
   useEffect(() => {
