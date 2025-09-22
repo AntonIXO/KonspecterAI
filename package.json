@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@ai-sdk/google": "^1.2.18",
+    "@ai-sdk/google": "^2.0.15",
     "@hookform/resolvers": "^3.10.0",
     "@million/lint": "^1.0.14",
     "@radix-ui/react-alert-dialog": "^1.1.14",
@@ -31,7 +31,7 @@
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.49.8",
     "@wojtekmaj/react-hooks": "^1.22.0",
-    "ai": "^4.3.16",
+    "ai": "^5.0.48",
     "canvas-confetti": "^1.9.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
