@@ -14,6 +14,11 @@ export const geminiFlashModel = wrapLanguageModel({
 });
 
 export const geminiFlashTwoModel = wrapLanguageModel({
-  model: google("gemini-2.0-flash-exp"),
+  model: google("gemini-2.5-flash"),
+  middleware: customMiddleware,
+});
+
+export const geminiFlashTwoFiveModel = wrapLanguageModel({
+  model: google("gemini-2.5-flash"),
   middleware: customMiddleware,
 });
